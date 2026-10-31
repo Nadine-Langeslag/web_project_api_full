@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  margin: 45px 200px 20px 200px;
+  width: 880px;
+  height: 74px;
+  border-bottom: 1px solid #545454;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__nav {
+  display: flex;
+  gap: 16px;
+}
+
+.header__logo {
+  height: 33px;
+  width: 173px;
+}
+
+.header__button {
+  border: 0;
+  background: transparent;
+  color: #a9a9a9;
+  cursor: pointer;
+  padding: 0;
+}
+.header__button:hover {
+  color: var(--accent);
+}
+
+.header__link,
+.header__link:visited {
+  color: white;
+  text-decoration: none;
+}
+.header__link:hover {
+  color: var(--accent);
+}
+
+@media screen and (max-width: 880px) {
+  .header {
+    box-sizing: border-box;
+    max-width: 320px;
+    margin: 0;
+  }
+
+  .header__logo {
+    height: 24px;
+    width: 126px;
+    margin-left: 27px;
+    margin-top: 28px;
+  }
+}

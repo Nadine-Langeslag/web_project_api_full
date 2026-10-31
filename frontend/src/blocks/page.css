@@ -1,0 +1,9 @@
+.page{
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: "Inter";
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

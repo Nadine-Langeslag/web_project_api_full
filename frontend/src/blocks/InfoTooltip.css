@@ -1,0 +1,60 @@
+.tooltip {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.tooltip__close-button {
+  position: absolute;
+  top: calc(50% - 235px);
+  left: calc(50% + 235px);
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 99;
+  font-weight: bold;
+}
+
+.tooltip__box {
+  position: relative;
+  width: 430px;
+  height: 330px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.tooltip__icon {
+  width: 120px;
+  height: 120px;
+  margin: 60px auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  font-size: 64px;
+  font-weight: bold;
+}
+
+.tooltip__icon.is-ok {
+  border: 6px solid #000;
+  color: #000;
+}
+
+.tooltip__icon.is-fail {
+  border: 6px solid #fd0707;
+  color: #fd0707;
+}
+
+.tooltip__message {
+  margin: 0 0 20px;
+  color: #000000;
+  line-height: 1.45;
+  font-size: 24px;
+  font-weight: bold;
+}
