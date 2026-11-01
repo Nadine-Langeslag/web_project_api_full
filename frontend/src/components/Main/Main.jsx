@@ -86,7 +86,12 @@ const Main = ({ cards, onCardLike, onCardDelete, onAddPlaceSubmit }) => {
         {cards.map((card) => (
           <Card
             key={card._id}
-            card={card}
+            card={{
+              ...card,
+              isLiked: (card.likes || []).some(
+                (id) => String(id) === String(currentUser._id)
+              ),
+            }}
             onImageClick={onImageClick}
             onCardLike={onCardLike}
             onCardDelete={onCardDelete}
