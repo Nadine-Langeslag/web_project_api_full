@@ -7,6 +7,7 @@ import {
   dislikeCard,
 } from "../controllers/cards.js";
 import { validateCard, validateCardId } from "../middleware/validations.js";
+
 const cardRouter = Router();
 
 cardRouter.get("/cards", getCards);

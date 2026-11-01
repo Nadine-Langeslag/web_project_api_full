@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import { errors } from "celebrate";
+import cors from "cors";
 import { createUser, login } from "./controllers/users.js";
 import auth from "./middleware/auth.js";
 import usersRouter from "./routes/users.js";
@@ -13,7 +14,7 @@ const app = express();
 
 // El frontend corre en otro puerto. Sin estos encabezados el navegador
 // bloquea las peticiones (error de CORS) antes de que lleguen a las rutas.
-const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+/* const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
 
 app.use((req, res, next) => {
   const { origin } = req.headers;
@@ -33,7 +34,12 @@ app.use((req, res, next) => {
   }
 
   return next();
-});
+}); */
+// This is the new corse used by the frontend,
+// it allows all origins and methods, but you can restrict it to specific origins if needed.
+//  this replaces the previous code that was commented out.
+app.use(cors());
+app.options(/.*/, cors());
 
 app.use(express.json());
 
@@ -57,9 +63,7 @@ app.use(auth);
 app.use(usersRouter);
 app.use(cardsRouter);
 
-app.use((req, res) =>
-  res.status(404).json({ message: "Recurso solicitado no encontrado" }),
-);
+app.use((req, res) => res.status(404).json({ message: "Recurso solicitado no encontrado" }));
 
 // Si una ruta llamó next(err), esta línea lo anota en error.log.
 app.use(errorLogger);
