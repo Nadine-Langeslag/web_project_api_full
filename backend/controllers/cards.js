@@ -29,11 +29,15 @@ const createCard = async (req, res, next) => {
 // Delete card
 const deleteCard = async (req, res, next) => {
   try {
-    const card = await Card.findOneAndDelete({
-      _id: req.params.cardId,
-      owner: req.user._id,
-    }).orFail();
+    const card = await Card.findById(req.params.cardId).orFail();
 
+    if (String(card.owner) !== String(req.user._id)) {
+      return res.status(403).json({
+        message: "No puedes eliminar una tarjeta que no creaste",
+      });
+    }
+
+    await card.deleteOne();
     res.json({ message: "Tarjeta eliminada", card });
   } catch (error) {
     if (error.name === "CastError") {
@@ -100,6 +104,4 @@ const dislikeCard = async (req, res, next) => {
   }
 };
 
-export {
-  getCards, createCard, deleteCard, likeCard, dislikeCard,
-};
+export { getCards, createCard, deleteCard, likeCard, dislikeCard };

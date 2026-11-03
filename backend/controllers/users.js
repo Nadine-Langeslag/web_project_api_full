@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/user.js";
+import secret from "../utils/config.js";
 
 // Looks for all the Users
 const getUsers = async (req, res, next) => {
@@ -40,9 +41,7 @@ const getUserbyId = async (req, res, next) => {
 // Create user
 const createUser = async (req, res, next) => {
   try {
-    const {
-      password, name, about, avatar,
-    } = req.body;
+    const { password, name, about, avatar } = req.body;
     // Se guarda siempre en minúsculas para que el login encuentre el mismo correo.
     const email = String(req.body.email || "")
       .trim()
@@ -110,10 +109,10 @@ const login = async (req, res, next) => {
       });
     }
 
-    const secret = process.env.JWT_SECRET;
+    /* const secret = process.env.JWT_SECRET;
     if (!secret) {
       throw new Error("Falta JWT_SECRET en el archivo .env");
-    }
+    } */
     const token = jwt.sign({ _id: String(user._id) }, secret, {
       expiresIn: "7d",
     });

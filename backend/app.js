@@ -9,6 +9,7 @@ import cardsRouter from "./routes/cards.js";
 import errorHandler from "./middleware/error.js";
 import { validateSignin, validateSignup } from "./middleware/validations.js";
 import { requestLogger, errorLogger } from "./middleware/logger.js";
+import { mongoUri } from "./utils/config.js";
 
 const app = express();
 
@@ -49,11 +50,17 @@ app.use(requestLogger);
 const PORT = 3000;
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(mongoUri)
   .then(() => {
     console.log("Base de datos conectada");
   })
   .catch(console.log);
+
+app.get("/crash-test", () => {
+  setTimeout(() => {
+    throw new Error("El servidor va a caer");
+  }, 0);
+});
 
 app.post("/signin", validateSignin, login);
 app.post("/signup", validateSignup, createUser);
@@ -63,7 +70,9 @@ app.use(auth);
 app.use(usersRouter);
 app.use(cardsRouter);
 
-app.use((req, res) => res.status(404).json({ message: "Recurso solicitado no encontrado" }));
+app.use((req, res) =>
+  res.status(404).json({ message: "Recurso solicitado no encontrado" }),
+);
 
 // Si una ruta llamó next(err), esta línea lo anota en error.log.
 app.use(errorLogger);

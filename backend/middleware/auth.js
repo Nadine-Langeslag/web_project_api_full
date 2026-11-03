@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import secret from "../utils/config.js";
 
 const auth = (req, res, next) => {
   const { authorization } = req.headers;
@@ -13,7 +14,7 @@ const auth = (req, res, next) => {
   let payload;
 
   try {
-    payload = jwt.verify(token, process.env.JWT_SECRET);
+    payload = jwt.verify(token, secret);
   } catch (err) {
     return res.status(403).json({
       message: "Se requiere autorización",
