@@ -7,12 +7,13 @@
   "type": "module",
   "main": "app.js",
   "scripts": {
-    "start": "NODE_ENV=production node --env-file=.env app.js",
+    "start": "cross-env NODE_ENV=production node --env-file=.env app.js",
     "dev": "nodemon app.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "npx eslint ."
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "eslint": "^8.56.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.32.0",

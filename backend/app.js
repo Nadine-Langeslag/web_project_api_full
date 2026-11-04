@@ -13,6 +13,8 @@ import { mongoUri } from "./utils/config.js";
 
 const app = express();
 
+const { NODE_ENV, MONGODB_URI } = process.env;
+
 // El frontend corre en otro puerto. Sin estos encabezados el navegador
 // bloquea las peticiones (error de CORS) antes de que lleguen a las rutas.
 /* const allowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
@@ -50,7 +52,11 @@ app.use(requestLogger);
 const PORT = 3000;
 
 mongoose
-  .connect(mongoUri)
+  .connect(
+    NODE_ENV === "production"
+      ? MONGODB_URI
+      : "mongodb://localhost:27017/aroundb",
+  )
   .then(() => {
     console.log("Base de datos conectada");
   })
