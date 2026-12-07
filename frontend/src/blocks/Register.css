@@ -2,18 +2,18 @@
   border: none;
   display: flex;
   flex-direction: column;
-  padding: 36px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 36px 20px;
   justify-content: center;
-  width: 50%;
 }
 
 .register__form {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 0 auto;
+  margin: 12px auto 0;
   width: 80%;
-  margin-top: 12px;
 }
 
 .register__title {
@@ -27,8 +27,12 @@
   color: #ffffff;
   padding: 34px;
 }
+
 .register__content {
-  width: 360px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
   margin: auto;
   padding: 0;
   border: none;
@@ -38,6 +42,7 @@
 }
 
 .register__input {
+  box-sizing: border-box;
   font-weight: 400;
   font-size: 14px;
   line-height: 100%;
@@ -45,15 +50,14 @@
   height: 28px;
   border: none;
   margin-bottom: 10px;
-  border: none;
   border-bottom: 1px solid #c4c4c4;
   align-self: center;
-  justify-content: space-between;
   background: transparent;
 }
 
 .register__button {
-  width: 350px;
+  box-sizing: border-box;
+  width: 100%;
   height: 50px;
   border-radius: 5px;
   border: none;
@@ -83,4 +87,25 @@
 .signup__link:visited {
   color: #ffffff;
   text-decoration: none;
+}
+
+@media screen and (max-width: 480px) {
+  .register__form {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .register__title {
+    padding: 24px 0;
+  }
+
+  .register__button {
+    margin-top: 48px;
+  }
+
+  .register__signup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }

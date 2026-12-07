@@ -33,5 +33,5 @@ This project is a refactored version of a previous vanilla JavaScript applicatio
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Nadine-Langeslag/web_project_around.git
+git clone https://github.com/Nadine-Langeslag/web_project_around_express.git
 ```

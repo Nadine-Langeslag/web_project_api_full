@@ -2,18 +2,18 @@
   border: none;
   display: flex;
   flex-direction: column;
-  padding: 36px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 36px 20px;
   justify-content: center;
-  width: 50%;
 }
 
 .login__form {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: 0 auto;
+  margin: 12px auto 0;
   width: 80%;
-  margin-top: 12px;
 }
 
 .login__title {
@@ -27,8 +27,10 @@
   color: #ffffff;
   padding: 34px;
 }
+
 .login__content {
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   margin: auto;
   padding: 0;
   border: none;
@@ -43,7 +45,6 @@
   line-height: 100%;
   width: 100%;
   height: 28px;
-  border: none;
   margin-bottom: 10px;
   border: none;
   border-bottom: 1px solid #c4c4c4;
@@ -53,7 +54,7 @@
 }
 
 .login__button {
-  width: 350px;
+  width: 100%;
   height: 50px;
   border-radius: 5px;
   border: none;
@@ -83,4 +84,25 @@
 .signup__link:visited {
   color: #ffffff;
   text-decoration: none;
+}
+
+@media screen and (max-width: 480px) {
+  .login__form {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .login__title {
+    padding: 24px 0;
+  }
+
+  .login__button {
+    margin-top: 48px;
+  }
+
+  .login__signup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
 }

@@ -1,154 +1,147 @@
-.profile__info{
-    max-width: 880px ;
-    display: grid;
-    grid-template-columns: 120px auto auto 150px;
-    grid-template-rows: auto auto;
-    grid-template-areas: 
+.profile__info {
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 120px auto auto 150px;
+  grid-template-rows: auto auto;
+  grid-template-areas:
     "picture name editprofile addpictures"
-    "picture ocupation ocupation addpictures"
-    ;
-    column-gap: 30px;
-    margin-bottom: 25px;
+    "picture occupation occupation addpictures";
+  column-gap: 30px;
+  margin-bottom: 25px;
 }
 
-.profile__picture-container{
+.profile__picture-container {
+  grid-area: picture;
+  position: relative;
+  max-width: 120px;
+  height: 120px;
+}
+
+.profile__picture-container:hover .profile-picture__edit-button {
+  visibility: visible;
+}
+
+.profile__picture {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.profile__picture-container:hover .profile__picture {
+  opacity: 0.5;
+}
+
+.profile-picture__edit-button {
+  visibility: hidden;
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: url(../images/editButtonProfile.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border: none;
+  top: 40%;
+  left: 40%;
+}
+
+.profile__name {
+  grid-area: name;
+  font-weight: 500;
+  font-size: 42px;
+  line-height: 48px;
+  margin: 0;
+  align-self: center;
+}
+
+.profile__edit-button {
+  grid-area: editprofile;
+  height: 24px;
+  width: 24px;
+  align-self: center;
+  padding: 0;
+  margin: 0;
+  background: url(../images/editButton.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border: none;
+}
+
+.profile__occupation {
+  grid-area: occupation;
+  font-weight: 400;
+  font-size: 18px;
+  margin: 0;
+  line-height: 100%;
+}
+
+.profile__add-button {
+  grid-area: addpictures;
+  width: 150px;
+  height: 50px;
+  border: 2px solid #ffffff;
+  align-self: center;
+  background-color: black;
+  color: #ffffff;
+  font-size: 42px;
+  text-align: center;
+}
+
+@media screen and (max-width: 880px) {
+  .profile__info {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 25px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 168px auto auto 44px;
+    grid-template-areas:
+      "picture picture"
+      "name editprofile"
+      "occupation occupation"
+      "addpictures addpictures";
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .profile__picture-container {
+    justify-self: center;
+    align-self: center;
+  }
+
+  .profile__picture {
     grid-area: picture;
-    position: relative;
-    max-width: 120px;
-    height: 120px;
-}
+    margin: 0 auto;
+  }
 
-.profile__picture-container:hover .profile-picture__edit-button{
-    visibility: visible;
-
-}
-.profile__picture{
-    max-width: 120px;
-    height: 120px;
-    border-radius: 50%;
-}
-
-.profile__picture-container:hover .profile__picture{
-    opacity: .5;
-} 
-
-.profile-picture__edit-button{
-   visibility: hidden;
-   position: absolute;
-    width: 26px;
-    height: 26px;
-    background: url(../images/editButtonProfile.svg);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    border: none;
-    top: 40%;
-    left: 40%;
-
-}
-
-.profile__name{
-    grid-area: name;
-    font-weight: 500;
-    font-size: 42px;
-    line-height: 48px;
-    margin: 0;
-    align-self: center;
-}
-
-.profile__edit-button{
-    grid-area: editprofile;
-    height: 24px;
-    width: 24px;
-    align-self: center;
-        padding: 0;
-    margin: 0;
-    background: url(../images/editButton.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    border: none;
-
-}
-
-.profile__ocupation{
-    grid-area: ocupation;
-    font-weight: 400;
-    font-size: 18px;
-    margin: 0;
-    line-height: 100%;
-
-}
-
-.profile__add-button{
-    grid-area: addpictures;
-    width: 150px;
-    height: 50px;
-    border: 2px solid #FFFFFF;
-    align-self: center;
-    background-color: black;
-    color: #FFFFFF;
-    font-size: 42px;
-    text-align: center;
-}
-
-@media screen and (max-width:880px) {
-   
-  .profile__info{
-        margin: 0 auto;
-        max-width: 320px ;
-        display: grid;
-        grid-template-columns: auto auto;
-        grid-template-rows: 168px 50px 14px 50px;
-        grid-template-areas: 
-        "picture picture" 
-        "name editprofile"
-        "ocupation ocupation" 
-        "addpictures addpictures"
-        ;
-    margin-bottom: 25px;
-    column-gap: 1px;
-    row-gap: 14px;
-}
-
-.profile__picture{
-    grid-area: picture;
-    align-self: center;
-    margin: 0 auto 0 auto;
-
-}
-
-.profile__name{
-    grid-area: name;
+  .profile__name {
     font-weight: 500;
     font-size: 22px;
     line-height: 100%;
     text-align: center;
-}
+    align-self: center;
+  }
 
-.profile__edit-button{
-    grid-area: editprofile;
+  .profile__edit-button {
     height: 18px;
     width: 18px;
+  }
 
-    
-
-}
-
-.profile__ocupation{
-    grid-area: ocupation;
+  .profile__occupation {
     font-size: 14px;
-    align-self: center;
-    margin-bottom: 20px;
     text-align: center;
+    margin: 0;
+    align-self: center;
+    overflow-wrap: anywhere;
+  }
 
-}
-
-.profile__add-button{
-    grid-area: addpictures;
-    width: 282px;
-    height: 50px;
-    border: 2px solid #FFFFFF;
-   
-}
+  .profile__add-button {
+    width: 100%;
+    max-width: 282px;
+    height: 44px;
+    font-size: 32px;
+    justify-self: center;
+  }
 }
