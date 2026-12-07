@@ -45,11 +45,32 @@
     max-width: 100%;
     margin: 0;
     padding: 0 20px;
+    gap: 12px;
   }
 
   .header__logo {
     height: 24px;
     width: 126px;
     margin: 0;
+    flex-shrink: 0;
+  }
+
+  .header__nav {
+    min-width: 0;
+    gap: 12px;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .header__email {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .header__button,
+  .header__link {
+    flex-shrink: 0;
   }
 }
